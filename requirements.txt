@@ -1,0 +1,11 @@
+# FPP Temperature Controller Dependencies
+# Core dependencies for the application
+
+# HTTP client for REST API calls
+requests>=2.31.0
+
+# Note: The application primarily uses Python standard library modules
+# Only requests is required for HTTP API communication
+
+# Optional dependencies (not required for basic functionality):
+# psutil>=5.9.0  # System and process utilities (optional, for advanced system monitoring)

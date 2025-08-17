@@ -1,0 +1,36 @@
+[Unit]
+Description=FPP Temperature Controller
+Documentation=https://github.com/your-repo/fpp-temperature-controller
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=fpp-temp
+Group=fpp-temp
+WorkingDirectory=/opt/fpp-temperature-controller
+ExecStart=/usr/bin/python3.11 /opt/fpp-temperature-controller/main.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fpp-temp-controller
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/fpp-temp /etc/fpp-temp
+
+# Resource limits
+MemoryMax=200M
+CPUQuota=20%
+
+# Environment variables
+Environment=PYTHONPATH=/opt/fpp-temperature-controller
+Environment=CONFIG_FILE=/etc/fpp-temp/config.py
+
+[Install]
+WantedBy=multi-user.target
